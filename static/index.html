@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-view="start" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BridgeGuard AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="start" class="view dark">
+  <svg viewBox="0 0 400 160" aria-hidden="true"><path d="M0 120H400M100 150V30M300 150V30M0 120Q60 110 100 30Q200 190 300 30Q340 110 400 120"/><circle class="drone" cx="200" cy="40" r="6"/></svg>
+  <h1>Inspect smarter together</h1>
+  <p>AI-powered structural health monitoring, crack detection, and predictive analysis.</p>
+  <button class="pill primary" data-go="home">Get started →</button>
+</section>
+
+<section id="home" class="view">
+  <header><h1>BridgeGuard AI</h1><button class="round" id="bell" aria-label="Notifications">🔔</button><span class="round avatar">A</span></header>
+  <div id="stats"></div>
+  <div class="glass"><h2>Crack intensity</h2><div id="radar"></div><small>AI score of your last 10 scans (0 = no crack flagged). Not a physical measurement.</small></div>
+  <button id="clear" class="pill" hidden>Clear history</button>
+</section>
+
+<section id="scan" class="view dark">
+  <h1 id="title">New Scan</h1>
+  <div class="finder">
+    <p id="hint"><b>📷</b>Take a photo or browse for a concrete surface image</p>
+    <video id="video" autoplay playsinline muted hidden></video>
+    <img id="preview" alt="Selected concrete surface" hidden>
+  </div>
+  <p id="result" class="glass" aria-live="polite" hidden></p>
+  <div class="pair"><button id="camera" class="pill primary">Camera</button><button id="browse" class="pill">Browse</button></div>
+  <input id="file" type="file" accept="image/*" hidden>
+  <input id="shot" type="file" accept="image/*" capture="environment" hidden>
+  <div class="glass donut">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#5856d6"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><circle cx="60" cy="60" r="50"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+    <b id="pct">68%</b><h2>Predictive Growth</h2><small>Sample value, not calculated from your image</small>
+  </div>
+  <button id="report" class="pill primary wide">Generate Inspection Report →</button>
+</section>
+
+<section id="settings" class="view">
+  <h1>Settings</h1>
+  <h3>Appearance</h3>
+  <label class="glass row">Dark Mode<input id="dark" type="checkbox" role="switch"></label>
+  <h3>Customer Service</h3>
+  <a class="glass row" href="tel:+919342819646"><span>📞 Call Support<small>+91 93428 19646</small></span></a>
+  <a class="glass row" href="mailto:ajaypandiyarajan@gmail.com"><span>✉️ Email Support<small>ajaypandiyarajan@gmail.com</small></span></a>
+</section>
+
+<section id="connect" class="view">
+  <h1>Connect</h1>
+  <a class="glass row" data-link="github">💻 GitHub</a>
+  <a class="glass row" data-link="instagram">📸 Instagram</a>
+  <a class="glass row" data-link="twitter">🐦 Twitter / X</a>
+</section>
+
+<nav id="nav">
+  <button id="menu" aria-label="Open menu">☰</button>
+  <button data-go="home"><i>⌂</i>Home</button>
+  <button data-go="scan"><i>⌗</i>Scanner</button>
+  <button data-go="settings"><i>⚙</i>Settings</button>
+  <button data-go="connect"><i>🔗</i>Connect</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
